@@ -1,0 +1,90 @@
+@import url(01index.html);
+.banner{
+    height: 700px;
+    background: linear-gradient(to right,--white(23, 16, 135, 0.014),--white),url(c:\Users\DELL\Downloads\woman-8402052_1280.jpg);
+    display: flex;
+    backdrop-filter: blur(50px);
+}
+.banner div{
+    width: 10px;
+    margin: 15px;
+    gap: 20px;
+}
+.banner div *{
+    color: var(--color-2);
+    margin: 100vh;
+}.banner div a{
+    border: 2px solid var(--white);
+    padding: 5px 10px;
+    width: fit-content;
+    gap: 10px;
+    display: flex;
+    align-items: center;
+}
+.banner div a:hover{
+    background-color: var(--white);
+    color: var(--color);
+}
+.banner div a:hover i{
+    color: var(--black);
+}
+.heading{
+    margin: 50px;
+    text-align: center;
+}
+.card .container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card{
+    width: 300px;
+    min-height: 400px;
+    padding: 10px;
+    box-shadow:rgb(red, green, blue)(116, 102, 102);
+    border-radius: 10px;
+    transition: 5s;
+}
+.card :hover {
+    box-shadow: rgb(red, green, blue)(129, 102, 102);
+    transform: 10px;
+}
+.card .card-image img{
+    border-radius: 10px;
+}
+.card h3{
+    color: var(--color-2);
+}
+.card > b{
+    color: var(--color-2);
+    font-size: 30px;
+}
+.card .size-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.size-container span{
+    color:rgba(red, green, blue, alpha)(151, 113, 113);
+}
+.size-container span:nth-child(2){
+    border: 2px solid var(--color-2);
+    padding: 10px;
+    border-radius: 100px;
+    color: var(--color-2);
+}
+.card .color-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px;
+}
+.color-container span{
+    width: 40%;
+    height: 40%;
+    display: inline-block;
+    border-radius: 50%; 
+}
+.color-container b{
+    color: black(0,0,0,0.651);
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //  function MyIntro() {
+    //     document.write('I am Yasir Ali');
+    //     document.write("<br>");
+    //     document.write('You Can Call Me');
+    //     document.write('<br>');
+    //     document.write('I am In Animation Specialist');
+    //     document.write('<br>');
+    //     document.write('I am Student in softerware');
+    //     document.write('<br>');
+    //     document.write('<br>');
+    //  }
+    //  MyIntro();
+    //  MyIntro();
+    //  MyIntro();
+    //  MyIntro();
+    //  MyIntro();
+
+    // function withe parameter
+    // function FullName(fname, Lname) {
+    //     document.write("Hello"+ ' '+fname+' '+Lname+"<br>")
+    // }
+    // FullName("yasir","ali");
+    // FullName("mohammad","ali")
+
+    // function with return value
+
+
+//        function FullName(Fname, Lname) {
+//     var a = "hello" + Fname + ' ' + Lname + '<br>';  
+//     return a;      
+// }
+
+// var b = FullName('mohammad', 'ali');
+// document.write(b);
+
+
+
+
+
+// document.write( 'total subject- 5<br> total marks- 500 <br> <br>');
+//      function  SumMarks(urdu,eng,math,physics,chemistry) {
+//         var a= urdu +eng+math+physics+chemistry;
+//         return a;
+//      }
+//      var b = SumMarks(50,50,56,70,50)
+//      document.write("ObtainMarks-"+b+"<br>");
+
+//      function percentage(tm) {
+//         var c= tm/500*100;
+//         return c;
+//      }
+//      var d= percentage(b)
+//      document.write("percentage-" +d+"%");
+// console.log(yasir);
+
+
+
+
+
+// function mul(num1, num2) {
+    // document.write(`${num1} * ${num2} = ${num1 * num2}<br>`);
+// }
+// 
+// mul(400, 50);
+// 
+// function subtract(num1, num2) {
+    // document.write(`${num1} - ${num2}= ${num1-num2 } <br>`);
+// }
+// 
+// subtract(50, 60);
+// function mul(num1, num2) {
+    // document.write(`${num1} * ${num2} = ${num1 * num2}\n`);
+// }
+
+// mul(400, 50);
+
+// function sub(num3, num4) {
+    // document.write(`${num3} - ${num4} = ${num3 - num4}\n`);
+// }
+
+// sub(80, 60);
+
+// function div(num5, num6) {
+    // document.write(`${num5} / ${num6} = ${num5 / num6}\n`);
+// }
+
+// div(20, 5);
+
+
+
+
+// const usernameActule="Yasir";
+// const passwordActule="ali1234";
+// for (let i=3; i>=0; i--){
+    // let  usernameEntered=prompt("Enter User  Name.");
+    // let  passwordEntered=prompt("Enter Your Password.");
+    // if   (usernameEntered===usernameActule&&passwordEntered===passwordActule){
+        // document.write("Welcom! Havenice Day!");
+        // 
+        // break;
+// 
+// } else {
+    // if(1===0)
+    // alert(`Incorrect user namen or password. you have ${i-1}tries left.`);
+//  }
+// } 
+// if (i===0){
+    // alert("You Have all your attempts. Pleas try again later")
+// }
+// 
+// 
+// 
+// var loggedin = false;
+// var attempt = 3;
+// while(!loggedin && attempt > 0){
+//   var userName=prompt("Username","");
+//   var passWord=prompt("Password","");
+//   if (userName+passWord=="yasir1234")
+//   {
+    // loggedin = true;
+    // alert('success');
+//   }
+//   else
+//   {
+//   attempt --;
+//   alert("You have left "+attempt+" attempt;");
+//   if( attempt == 0)
+//   {
+    // alert('you are blocked');
+//    }
+//    }
+// }
+
+
+
+
+
+
+
+
+for (let i=3;i>=0;i--){
+const userName=prompt("Enter your name ");
+const passWord=prompt("Enter your passWord");
+
+if (userName=="admin" && passWord==123){
+    alert("login successfully");
+    break;
+ }else{
+    if (i==0){
+        alert("You have a no attempt left your login Your account has been bloked pleas try again later");
+    }else{
+        alert(`In correct username or pasword you have only ${i}left to login `);
+    }
+ }
+}
+  </script>
+    
+</body> 
+</html>

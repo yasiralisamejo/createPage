@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+        <div class="container">
+            <h1>Todo App use jquery</h1>
+            <form action="">
+                <input type="text"placeholder="Enter a Task" id="add_input">
+                <button id="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                 add
+                </button>
+            </form>
+            <ul> 
+
+            </ul>
+        </div>
+</body>
+</html>
+<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+<script>
+    $(document).ready(function(){
+        let todo=[
+        ];
+        const input=$("#add_input");
+        const addButton=$("#add-btn");
+
+        addButton.click(function(event){
+            event.preventDefault();
+            if(input.val()===""){
+                alert("Pleas enter a task")
+            }else{
+                let li=`<li>
+                    <input type="text" name="" id="" value="${input.val()}"readonly>
+                    <button id="edit-btn"> 
+                    <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button id="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>`
+                $("ul").prepend(li);
+                input.val("");
+            }
+        })
+        let isEdit=false;
+         $(document).on("click","#edit-btn",function(){
+            let input=$(this).prev();
+            if(isEdit === false){
+                input.attr("readonly",false);
+                input.css("border-bottom","2px solid blue");
+                isEdit=true;
+                $(this).html(`<i class="fa-solid fa-check"></i>`);
+                
+            }else{
+                input.attr("readonly", true);
+                input.css("border-bottom"," none");
+                $(this).html(`<i class="fa-solid fa-pen"></i>`);
+                isEdit=false;
+
+            }
+         })
+         $(document).on("click","#delete-btn",function(){
+            let li= $(this).parent();
+            li.remove();
+         });
+    });
+</script>

@@ -1,0 +1,213 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+:root{
+    --darkColor:rgb(32, 31, 31);
+    --lightColor:rgb(220, 217, 217);
+    --black:black;
+    --white:white;
+}
+body.dark{
+    --darkColor:rgb(236, 221, 221);
+    --lightColor:rgb(41, 37, 37);
+    --black:rgb(255, 255, 255);
+    --white:rgb(0, 0, 0);
+}
+body{
+  background-color: #333333;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    position: relative;
+    height: 80px;
+    background-color: var(--darkColor);
+}
+nav *{
+    color: var(--lightColor);
+    transition: .5s;
+}
+nav .logo{
+    font-size: 2rem;
+    font-weight: bold;
+}
+nav ul{
+    display: flex;
+    gap: 1rem;
+    font-size: 1.3rem;   
+}
+
+nav .profile{
+    /* position: relative; */
+}
+nav .profile img{
+    width: max(40px,2vw);
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: 2px solid var(--lightColor);
+    padding: .2rem;
+    cursor: pointer;
+}
+nav .profile ol{
+    position: absolute;
+    top: 120%;
+    right: 2%;
+    min-width: 250px;
+    background-color: var(--lightColor);
+    padding: .8rem;
+    border-radius: .5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.418);
+}
+nav .profile ol::before{
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: inherit;
+    right: 15%;
+    top: 0;
+    transform: rotate(45deg) translateY(-50%);
+}
+.profile ol li{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.3rem;
+    margin: .5rem 0;
+    background-color: var(--white);
+    padding: .5rem .8rem;
+    border-radius: .5rem;
+    position: relative;
+    cursor: pointer;
+}
+.profile ol li.active::after{
+    content: "✔";
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+}
+nav .profile *{
+    color: var(--black);
+}
+  
+  .section-hero {
+    background-color: var(--lightColor);
+    padding: 8.4rem 0 9.6rem 0;
+  }
+  
+  .hero {
+    /* We'll not use px to define the length and will use rem. */
+    /* max-width: 1300px; */
+    max-width: 130rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 3.2rem;
+    margin: 0 auto;
+    align-items: center;
+    gap: 0 9.6rem;
+  }
+  
+  .heading-primary {
+    font-size: 4.2rem;
+    color: var(--darkColor);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    margin-bottom: 3.6rem;
+  }
+  
+  .hero-description {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin-bottom: 4.8rem;
+    color: var(--darkColor);
+  }
+  
+  .hero-img-box {
+    grid-column: 2/3;
+    grid-row: 1 / 3;
+  }
+  
+  .hero-img {
+    width: 100%;
+  }
+  
+  .btn:link,
+  .btn:visited {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    /* margin-top: 4.8rem; */
+    padding: 1.6rem 3.2rem;
+    text-decoration: none;
+  
+    transition: background-color 500ms;
+  }
+  
+  .btn--fill:link,
+  .btn--fill:visited {
+    background-color: #e67e22;
+    color: var(--lightColor);
+  }
+  
+  .btn--outline:link,
+  .btn--outline:visited {
+    color: #555;
+    background-color: var(--lightColor);
+  }
+  
+  .btn--fill:hover,
+  .btn--fill:active {
+    background-color: #cf711f;
+    text-decoration: underline;
+  }
+  
+  .btn--outline:hover,
+  .btn--outline:active {
+    background-color: var(--white);
+    /* Now we'll not use border as in border the outlines are on the outside. Instead we'll use the outline or box-shadow property */
+    box-shadow: inset 0px 0px 0px 3px #fff;
+    text-decoration: underline;
+    /* outline: #fff solid 3px; */
+  }
+  
+  /* We'll create a utility class that can be used for any element by simply adding a class. */
+  .margin-right-btn {
+    margin-right: 2.4rem;
+  }
+  
+  .delivered-meals {
+    display: flex;
+    align-items: center;
+    gap: 3.2rem;
+  }
+  
+  .delivered-imgs img {
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    margin-right: -1.6rem;
+    outline: var(--lightColor) solid 3px;
+  }
+  
+  .delivered-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  
+  .delivered-text span {
+    color: #cf711f;
+  }

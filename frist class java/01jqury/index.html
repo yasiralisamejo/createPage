@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+        <div class="container">
+            <h1>Todo App use jquery</h1>
+            <form action="">
+                <input type="text"placeholder="Enter a Task" id="add_input">
+                <button id="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                 add
+                </button>
+            </form>
+            <ul>
+                <!-- <li>
+                    <input type="text" name="" id="">
+                    <button id="edit-btn"> 
+                    <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button id="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li> -->
+                 
+            </ul>
+        </div>
+</boday>
+</html>
+<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+<script>
+    $(document).ready(function(){
+        let todo=[
+        ];
+        const input=$("#add_input");
+        const addButton=$("#add-btn");
+
+        addButton.click(function(event){
+            event.preventDefoult();
+            if(input.val()===""){
+                alert("Pleas Enter a Task ");   
+            }else{
+                let todo={
+                    id:Date.now(),
+                    todo:input.val(),
+                    iscompleted:false,
+                    Date:new date().tolocalestring()
+                }
+                todos.unshift(todo);
+                let todolist=JSON.parse(localStorage.getItem(todos));
+                if(todolist){
+                    if(todolist.lenght >=10){  
+                        alert("you have rcived maximum number oftasks one of time ");
+                    }else{
+                        todolist.unshift(todo);
+                        localStorage.setItem("todo",JSON.stringify(todolist));
+                    }
+                }else{
+                    localStorage.setItem("todo",JSON.stringify(todolist));
+                }
+                input.val("");
+                loadTodo();
+            }
+        });
+        function loadTodos(){
+            let todolist=JSON.parse(localStorage.getItem("todos"));
+            if(todolist){
+                let li="";
+                todolist.foreach(todoObj =>{
+                  li+=`<li>
+                    <input type="text" name="" id="" value="${todoObj.todo}"readonly>
+                    ${todoObj.date}
+                    <button id="edit-btn"> 
+                    <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button id="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>` 
+                })
+                $("ul").html(li);
+            }
+        }
+        loadTodos();
+    });
+</script>
+<script>
+
+</script>
+</body>
+</html>

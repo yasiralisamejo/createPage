@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Our Therapy Clinic</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="about.css"> -->
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body,
+        html {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            width: 100vw;
+            background: linear-gradient(-45deg, #fff, #056e7b, #fff);
+        }
+        .about-content{
+            width: 80%;
+            margin: 0 auto;
+        }
+        .about-header h1{
+            text-align: center;
+            font-size: max(2.3rem,4vw);
+            margin-bottom: 20px;
+            padding-top: 20px;
+            color: #fff;
+            
+        }
+        
+        .about-item{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 4rem 0;
+            min-height: 500px;
+        }
+        .about-item img{
+            width: 50%;
+            flex-grow: 1;
+            min-height: 500px;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .about-item:nth-child(even){
+            flex-direction: row-reverse;
+        }
+        .about-item .about-text{
+            flex-grow: 1;
+            width: 40%;
+            color: white;
+            min-width: 300px;
+        }
+        .about-text h2{
+            font-size: 2.5rem;
+        }
+        .about-text p{
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <div class="about-header">
+            <h1>About Our Therapy Clinic</h1>
+        </div>
+        <div class="about-content">
+            <div class="about-item" data-aos="fade-right" data-aos-duration="1500">
+                <img src="docters.jpg" class="first-image" alt="Doctors Image">
+                <div class="about-text">
+                    <h2>Welcome to Our Clinic</h2>
+                    <p>where we are dedicated to providing exceptional care and support to individuals seeking to improve their mental health and well-being. Our clinic offers a wide range of therapeutic services designed to meet the diverse needs of our community.</p>
+                </div>
+            </div>
+            <div class="about-item" data-aos="fade-left" data-aos-duration="2500">
+                <img src="leady-docter.jpg" alt="Lady Doctor Image">
+                <div class="about-text">
+                    <h2>Our Mission</h2>
+                    <p>We have a team of experienced and compassionate professionals who are committed to helping you achieve your mental health goals. Our therapists are trained in a variety of therapeutic approaches to ensure that you receive the best care possible.</p>
+                </div>
+            </div>
+            <div class="about-item" data-aos="fade-right" data-aos-duration="1500">
+                <img src="staff.jpg" alt="Staff Image">
+                <div class="about-text">
+                    <h2>Our staff</h2>
+                    <p>Our clinic provides a safe and inclusive environment where individuals from all walks of life can feel welcome and supported. We believe in the power of therapy to transform lives and are here to guide you on your journey to mental well-being.</p>
+                </div>
+            </div>
+            <div class="about-item" data-aos="fade-left" data-aos-duration="2500">
+                <img src="therpest.jpg" alt="Staff Image">
+                <div class="about-text">
+                    <h2>Our Services</h2>
+                    <p>Whether you are dealing with anxiety, depression, relationship issues, or other mental health challenges, we are here to help. Our goal is to empower you with the tools and support you need to live a fulfilling and balanced life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>
+
+ 
+
+
+
+<!-- 
+    for (let index = 0; index < 3; index++) {
+        const imgTag=`<img data-aos="fade-up" data-aos-delay="${index}00" width="400" src="https://cdn.pixabay.com/photo/2021/09/13/08/16/purple-flower-6620617_1280.jpg" alt="">`;
+        document.body.insertAdjacentHTML("beforeend",imgTag);
+
+       
+    }
+</script> -->

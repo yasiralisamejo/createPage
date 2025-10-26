@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    </head>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            display:flex ;
+            align-items: center;
+            justify-content: center;
+        }
+        form{
+          background-color: rgba(221, 216, 216, 0.558);
+          width: 400px;
+         display:flex ;
+         gap: 20px;
+         border-radius: 20px;
+         box-shadow: 10px 20px 20px 5px rgb(0, 0,0,0.500);
+         padding: 20px;
+         flex-direction: column;
+         align-items: center;
+        }
+        form h3{
+            font-size: 30px;
+            font-family:sans-serif ;
+            font-weight:bold ;
+        }
+        form.input_group {
+            display: flex;
+            flex-direction: column;
+            width: 100px;
+            gap: 10px;
+            font-family:sans-serif ;
+            font-weight: 600px;
+            font-size: 16px;
+            }
+            form.input_goup input{
+            outline: none;
+            height: 40px;
+            background-color:transparent ;
+            border: none;
+            border-radius: 5%;
+            padding: 0 10px;
+            box: shadow 0 0 10px rgb(135, 138, 138) ;
+            }
+            form button{
+                background-color: transparent;
+                color: black;
+                font-size: 25px;
+                padding: 5px 15px ;
+                border: 2px solid rgba(106, 110, 108, 0.078);
+                border-radius: 10px;
+                cursor: pointer;
+                transition: color 1s;
+            }
+            form button:hover{
+                background-color: rgb(96, 94, 92);
+                color: bisque;
+            }
+    </style>
+    </body>
+    <form> 
+    <h3>signup from</h3>
+    <br>
+    <div class="input_goup">
+    <label>username</label>
+    <input type="text"name=""id=""placeholder="enter your username">
+    <div>
+<br>
+    <div class="input_group">
+     <label>email</label>
+     <input type="text"name=""id=""placeholder="enter you email">
+     <div>
+        <br>
+        <div class="input_goup">
+            <label>password</label>
+            <input type="password"name=""id=""placeholder="enter your passwor">
+            <div>
+                <br>
+            <div class="input_group">
+                <label for=> confirm Password</label>
+                <input type=" Confirm Password " name=""id=""placeholder:="enter your cnfrom password">
+
+            </div>
+        <button>Sign In</button>
+
+    </form>
+    </body>
+</html>

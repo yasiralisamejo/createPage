@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">LOGO</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Service</a></li>
+        </ul>
+        <div class="profile">
+            <img src="https://cdn.pixabay.com/photo/2018/08/28/13/29/avatar-3637561_1280.png" alt="">
+            <ol>
+                <li>
+                    <i class="fa-solid fa-gear"></i>
+                    Setting 
+                </li>
+                <li class="light-mode-btn active">
+                    <i class="fa-solid fa-sun"></i>
+                    Light Mode 
+                </li>
+                <li class="dark-mode-btn">
+                    <i class="fa-solid fa-moon"></i>
+                    Dark Mode 
+                </li>
+                <li>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Logout 
+                </li>
+            </ol>
+        </div>
+    </nav>
+    <section class="section-hero">
+        <!-- 1.  Now we need to make our hero section display grid and need to center the content in the page.
+             2. To acheive that we need to create a div container inside of our section that contains all the text and img -->
+  
+        <div class="hero">
+          <div class="hero-text-box">
+            <h1 class="heading-primary">
+              A healthy meal delivered to your door, every single day
+            </h1>
+            <p class="hero-description">
+              The smart 365-days-per-year food subscription that will make you eat
+              healthy again. Tailored to your personal tastes and nutritional
+              needs.
+            </p>
+            <a href="#" class="btn btn--fill margin-right-btn"
+              >Start eating well
+            </a>
+            <a href="#" class="btn btn--outline margin-right-btn"
+              >Learn more &darr;
+            </a>
+          </div>
+          <div class="hero-img-box">
+            <img
+              src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/hero.png"
+              alt="Woman enjoying food, meals in storage container, and food bowls on a table"
+              class="hero-img"
+            />
+          </div>
+          <div class="delivered-meals">
+            <div class="delivered-imgs">
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-1.jpg" alt="Customer photo" />
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-2.jpg" alt="Customer photo" />
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-3.jpg" alt="Customer photo" />
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-4.jpg" alt="Customer photo" />
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-5.jpg" alt="Customer photo" />
+              <img src="https://prayagtandon.github.io/Omnifood-Project/Hero-section/img/customers/customer-6.jpg" alt="Customer photo" />
+            </div>
+            <p class="delivered-text">
+              <span>250,000+</span> meals delivered last year!
+            </p>
+          </div>
+        </div>
+      </section>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</body>
+</html>
+<script>
+  $(document).ready(function(){
+      // Check if dark mode preference is stored in localStorage
+      const darkModeEnabled = localStorage.getItem('darkModeEnabled');
+
+      // Apply dark mode if the preference is stored
+      if (darkModeEnabled === 'true') {
+          $('body').addClass('dark');
+          $('.light-mode-btn').removeClass('active');
+          $('.dark-mode-btn').addClass('active');
+      }
+
+      const ol = $('.profile ol');
+      ol.hide();
+      $('.profile img').click(function(){
+          ol.fadeToggle();
+      });
+
+      const body = $('body');
+
+      $('.light-mode-btn').click(function(){
+          body.removeClass('dark');
+          $('.dark-mode-btn').removeClass('active');
+          $(this).addClass('active');
+
+          // Store preference in localStorage
+          localStorage.setItem('darkModeEnabled', 'false');
+      });
+
+      $('.dark-mode-btn').click(function(){
+          body.addClass('dark');
+          $('.light-mode-btn').removeClass('active');
+          $(this).addClass('active');
+
+          // Store preference in localStorage
+          localStorage.setItem('darkModeEnabled', 'true');
+      });
+  });
+</script>

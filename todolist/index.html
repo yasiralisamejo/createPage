@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css'/>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Todo App using jQuery</h1>
+        <form action="">
+            <input type="text" placeholder="Enter a Task " id="add_input">
+            <button id="add-btn">
+                <i class="fa-solid fa-plus"></i>
+                add
+            </button>
+        </form>
+        <ul>
+            
+        </ul>
+    </div>
+    </body>
+</html>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js'></script>
+<script>
+    $(document).ready(function(){
+        let todos=[
+        ];
+
+        const input=$("#add_input");
+        const addButton=$("#add-btn");
+
+        // Adding a task
+        addButton.click(function(event){
+            event.preventDefault();
+            if(input.val()===""){
+                alert("Please enter a Task");
+            }else{
+               let todo={
+                    id:Date.now(),
+                    todo:input.val(),
+                    isCompleted:false,
+                    date:new Date().toLocaleString()
+               }
+               todos.unshift(todo);
+               let todoList=JSON.parse(localStorage.getItem("todos"));
+               if(todoList){
+                if(todoList.length >=10){
+                    alert("you reached the maximum number of tasks please Delete one of them");
+                }else{
+                    todoList.unshift(todo);
+                    localStorage.setItem("todos",JSON.stringify(todoList));
+                }
+               }else{
+                    localStorage.setItem("todos",JSON.stringify([todo]));
+               }
+            input.val("");
+            loadTodos();
+            }
+        });
+
+        function loadTodos(){
+            let todoList=JSON.parse(localStorage.getItem("todos"));
+            if(todoList){
+                let li="";
+                let activeClass="";
+                todoList.forEach(todoObj => {
+                    if (todoObj.isCompleted==true) {
+                        activeClass="active";
+                    }
+                    li+=` <li class="${activeClass}">
+                        <input type="text" name="" id="${todoObj.id}" value="${todoObj.todo}" readonly>
+                       <b> ${todoObj.date}</b>
+                        <button id="complete-btn">
+                            <i class="fa-solid fa-check"></i>
+                </button>
+                        <button id="edit-btn">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button id="delete-btn">
+                    <i class="fa-solid fa-trash"></i>
+                    </button>
+                    </li>`; 
+                });
+                $("ul").html(li);
+            }
+        }
+        loadTodos();
+
+            // complete task
+            $(document).on("click","#complete-btn",function(){
+                let inputId=$(this).prev().prev().attr("id");
+                let todoList=JSON.parse(localStorage.getItem("todos"));
+                todoList.forEach(todo => {
+                    if (todo.id == inputId) {
+                        todo.isCompleted=true;
+                    }
+                });
+                localStorage.setItem("todos",JSON.stringify(todoList));
+                loadTodos();
+            });
+
+            // delete task 
+
+            $(document).on("click","#delete-btn",function(){
+                let inputId=$(this).prev().prev().prev().prev().attr("id");
+                let todoList=JSON.parse(localStorage.getItem("todos"));
+                let newTodoList= todoList.filter(todo=>{
+                    if (todo.id != inputId) {
+                        return todo;
+                    }
+                })
+                localStorage.setItem("todos",JSON.stringify(newTodoList));
+                loadTodos();
+            });
+            // delete task 
+
+            let isEdit=false;
+            $(document).on("click","#edit-btn",function(){
+                let todoList=JSON.parse(localStorage.getItem("todos"));
+                let inputId=$(this).prev().prev().prev().attr("id");
+                let input=$(this).prev().prev().prev();
+                let li=$(this).parent();
+                if(!li.hasClass("active")){
+
+                    if(isEdit==false){
+                        input.removeAttr("readonly");
+                    input.focus();
+                    input.css("border-bottom","2px solid blue");
+                    $(this).html('<i class="fa-solid fa-check"></i>');
+                    isEdit=true;
+                }else{
+                    todoList.forEach(todo => {
+                        if(todo.id == inputId){
+                            todo.todo=input.val();
+                        }
+                    });
+                    localStorage.setItem("todos",JSON.stringify(todoList));
+                    isEdit=false;
+                    input.attr("readonly",true);
+                    input.css("border-bottom","none");
+                    $(this).html('<i class="fa-solid fa-pen-to-square"></i>');
+                }
+            }
+            });
+        
+    });
+
+    
+</script>
+
